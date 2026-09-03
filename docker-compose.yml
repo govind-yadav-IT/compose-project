@@ -9,6 +9,10 @@ services:
       - ./html:/usr/share/nginx/html
     container_name: portfolio-web
 
-  healthmonitor:
-    build: ../docker_projects
+   healthmonitor:
+    image: ubuntu:latest
     container_name: health-monitor
+    volumes:
+      - ./scripts:/scripts
+    command: /scripts/system_health.sh
+    restart: always
