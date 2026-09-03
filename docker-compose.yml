@@ -8,11 +8,12 @@ services:
     volumes:
       - ./html:/usr/share/nginx/html
     container_name: portfolio-web
+    restart: always
 
-   healthmonitor:
+  healthmonitor:
     image: ubuntu:latest
     container_name: health-monitor
     volumes:
       - ./scripts:/scripts
-    command: /scripts/system_health.sh
+    command: bash /scripts/system_health.sh
     restart: always
